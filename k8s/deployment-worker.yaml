@@ -1,0 +1,28 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: fte-worker
+  namespace: customer-success-fte
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: fte-worker
+  template:
+    metadata:
+      labels:
+        app: fte-worker
+    spec:
+      containers:
+      - name: fte-worker
+        image: fte-backend:latest
+        imagePullPolicy: IfNotPresent
+        command: ["python", "-m", "workers.agent_worker"]
+        env:
+        - name: PYTHONPATH
+          value: /app
+        envFrom:
+        - configMapRef:
+            name: fte-config
+        - secretRef:
+            name: fte-secrets

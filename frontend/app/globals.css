@@ -1,0 +1,34 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: oklch(0.1 0.04 200); /* Dark Cyan Base */
+  --color-foreground: oklch(0.98 0 0);    /* White Text */
+  --color-primary: oklch(0.7 0.18 190);   /* Vibrant Cyan */
+  --color-primary-foreground: oklch(0.1 0 0);
+  --color-card: oklch(0.15 0.06 200 / 0.6); /* Semi-transparent */
+  --color-card-foreground: oklch(0.98 0 0);
+  --color-border: oklch(0.25 0.05 200 / 0.4);
+  --color-ring: oklch(0.7 0.18 190);
+  --color-muted: oklch(0.15 0.06 200);
+  --color-muted-foreground: oklch(0.7 0 0);
+  --radius-lg: 1.25rem;
+}
+
+/* Glassmorphism utility */
+.glass {
+  background: rgba(15, 23, 42, 0.4);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(165, 243, 252, 0.15); /* Soft Cyan Border */
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
+
+@layer base {
+  body {
+    @apply bg-background text-foreground selection:bg-cyan-500/30;
+  }
+}

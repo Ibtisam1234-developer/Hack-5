@@ -1,0 +1,8 @@
+.env
+scripts/meta_token_output.txt
+
+# Secrets - never commit
+service-account.json
+token.json
+
+k8s/secrets.yaml

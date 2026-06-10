@@ -1,0 +1,12 @@
+fastapi
+uvicorn
+httpx
+supabase
+python-dotenv
+google-generativeai
+aiokafka
+openai
+google-auth
+google-auth-oauthlib
+google-api-python-client
+pydantic[email]
